@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifi OneHub</title>
+    <link href="../styles/glassmorphic.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar slide-in-left">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon">V</div>
+                <div class="logo-text">
+                    <h1>Verifi OneHub</h1>
+                    <p>AI Workspace Platform</p>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-section="home">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v1H8V5z"></path>
+                        </svg>
+                        <span class="nav-text">Home</span>
+                    </li>
+                    
+                    <li class="nav-item" data-section="workspaces">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <span class="nav-text">My Workspaces</span>
+                    </li>
+                    
+                    <li class="nav-item" data-section="sites">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                        </svg>
+                        <span class="nav-text">Add Website</span>
+                    </li>
+                    
+                    <li class="nav-item" data-section="settings">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="nav-text">Settings</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn" id="newWorkspaceBtn">
+                    ➕ New Workspace
+                </button>
+                <button class="action-btn" id="importBtn">
+                    📥 Import Layout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content fade-in">
+            <!-- Header Bar -->
+            <header class="header-bar">
+                <div>
+                    <h1 class="workspace-title">Welcome to Verifi OneHub</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                        <span class="theme-icon">🌓</span>
+                        <span class="theme-text">Theme</span>
+                    </button>
+                    <button class="header-btn" id="layoutToggle">⚏ Layout</button>
+                </div>
+            </header>
+
+            <!-- Broadcast Prompt Bar -->
+            <div class="broadcast-bar" id="broadcastBar" style="display: none;">
+                <div class="broadcast-container">
+                    <div class="broadcast-input-section">
+                        <textarea 
+                            id="broadcastPrompt" 
+                            placeholder="Type your prompt to send to multiple AIs..."
+                            rows="2"
+                            class="broadcast-textarea"
+                        ></textarea>
+                    </div>
+                    <div class="broadcast-controls">
+                        <div class="ai-selector">
+                            <button class="ai-selector-btn" id="aiSelectorBtn">
+                                <span id="selectedAIsCount">0</span> AIs Selected ▼
+                            </button>
+                            <div class="ai-selector-dropdown" id="aiSelectorDropdown">
+                                <div class="ai-selector-header">
+                                    <span>Select AIs to broadcast:</span>
+                                    <button class="select-all-btn" id="selectAllAIs">Select All</button>
+                                </div>
+                                <div class="ai-checkboxes" id="aiCheckboxes">
+                                    <!-- Will be dynamically populated -->
+                                </div>
+                            </div>
+                        </div>
+                        <button class="broadcast-send-btn" id="broadcastSendBtn" disabled>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                            <span>Broadcast</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation" id="tabNavigation">
+                <!-- Tabs will be dynamically added here -->
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-grid" id="contentGrid">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <svg class="welcome-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    
+                    <h2 class="welcome-title">Welcome to Verifi OneHub</h2>
+                    <p class="welcome-subtitle">
+                        Create a unified workspace with multiple AI platforms. Access ChatGPT, Gemini, Claude, and other AI tools side by side for enhanced productivity.
+                    </p>
+                    
+                    <div class="welcome-actions">
+                        <button class="primary-btn" id="startBtn">Get Started</button>
+                        <button class="secondary-btn" id="learnMoreBtn">Learn More</button>
+                    </div>
+                    
+                    <!-- Quick Start AI Platforms -->
+                    <div class="quick-start-platforms">
+                        <h3>Quick Start with Popular AI Platforms:</h3>
+                        <div class="platform-buttons">
+                            <button class="platform-btn" data-site="chatgpt">
+                                <div class="platform-icon">🤖</div>
+                                <span>ChatGPT</span>
+                            </button>
+                            <button class="platform-btn" data-site="claude">
+                                <div class="platform-icon">🎭</div>
+                                <span>Claude</span>
+                            </button>
+                            <button class="platform-btn" data-site="gemini">
+                                <div class="platform-icon">💎</div>
+                                <span>Gemini</span>
+                            </button>
+                            <button class="platform-btn" data-site="copilot">
+                                <div class="platform-icon">🚀</div>
+                                <span>Copilot</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Notes Panel -->
+    <div class="floating-notes-panel" id="notesPanel">
+        <div class="notes-header">
+            <div class="notes-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                <span>Quick Notes</span>
+            </div>
+            <div class="notes-controls">
+                <button class="notes-control-btn" id="notesSaveBtn" title="Save Notes">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 0V4a2 2 0 00-2-2H9a2 2 0 00-2 2v3m1 0h4"></path>
+                    </svg>
+                </button>
+                <button class="notes-control-btn" id="notesMinimizeBtn" title="Minimize Panel">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                    </svg>
+                </button>
+                <button class="notes-control-btn" id="notesCloseBtn" title="Close Panel">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="notes-content">
+            <div class="notes-workspace-info">
+                <span class="workspace-indicator">📝</span>
+                <span class="workspace-name" id="notesWorkspaceName">Current Workspace</span>
+            </div>
+            <textarea 
+                id="notesTextarea" 
+                placeholder="Start typing your notes...
+
+• Use markdown formatting
+• Notes auto-save every 30 seconds
+• Workspace-specific notes
+• Quick capture ideas and thoughts"
+                class="notes-textarea"
+            ></textarea>
+            <div class="notes-footer">
+                <span class="notes-status" id="notesStatus">Ready</span>
+                <span class="notes-count" id="notesCount">0 characters</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Floating Toolbar -->
+    <div class="floating-toolbar" id="floatingToolbar">
+        <!-- Primary Actions -->
+        <div class="toolbar-section">
+            <button class="toolbar-btn" id="workspaceQuickBtn" title="Quick Workspace Switch">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+            </button>
+            
+            <button class="toolbar-btn" id="notesToggleBtn" title="Toggle Notes Panel">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Separator -->
+        <div class="toolbar-separator"></div>
+
+        <!-- AI Platform Quick Access -->
+        <div class="toolbar-section">
+            <button class="toolbar-btn ai-quick-btn" data-platform="chatgpt" title="Quick Add ChatGPT">
+                <span class="ai-icon">🤖</span>
+            </button>
+            
+            <button class="toolbar-btn ai-quick-btn" data-platform="claude" title="Quick Add Claude">
+                <span class="ai-icon">🎭</span>
+            </button>
+            
+            <button class="toolbar-btn ai-quick-btn" data-platform="gemini" title="Quick Add Gemini">
+                <span class="ai-icon">💎</span>
+            </button>
+        </div>
+
+        <!-- Separator -->
+        <div class="toolbar-separator"></div>
+
+        <!-- Broadcast Feature -->
+        <div class="toolbar-section">
+            <button class="toolbar-btn" id="broadcastToggleBtn" title="Toggle Broadcast Bar">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Separator -->
+        <div class="toolbar-separator"></div>
+
+        <!-- Capture & Tools -->
+        <div class="toolbar-section">
+            <button class="toolbar-btn" id="screenshotBtn" title="Screenshot Current View">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </button>
+            
+            <button class="toolbar-btn" id="refreshAllBtn" title="Refresh All Webviews">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Separator -->
+        <div class="toolbar-separator"></div>
+
+        <!-- Layout & Settings -->
+        <div class="toolbar-section">
+            <button class="toolbar-btn" id="layoutCycleBtn" title="Cycle Layout">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                </svg>
+            </button>
+            
+            <button class="toolbar-btn" id="settingsQuickBtn" title="Quick Settings">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Workspace Template Selection Modal -->
+    <div id="templateModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Workspace</h3>
+                <button class="close-btn" id="closeTemplateModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="template-selection">
+                    <h4>Choose a template to get started:</h4>
+                    <div class="templates-grid">
+                        <div class="workspace-template" data-template="research">
+                            <div class="template-icon">🔬</div>
+                            <h4>Research</h4>
+                            <p>Designed for research projects with ChatGPT and Perplexity for comprehensive information gathering.</p>
+                        </div>
+                        <div class="workspace-template" data-template="development">
+                            <div class="template-icon">💻</div>
+                            <h4>Development</h4>
+                            <p>Perfect for coding projects with Claude for code review and ChatGPT for quick answers.</p>
+                        </div>
+                        <div class="workspace-template" data-template="content">
+                            <div class="template-icon">✍️</div>
+                            <h4>Content Creation</h4>
+                            <p>Ideal for content creation with Gemini for creativity and ChatGPT for structure.</p>
+                        </div>
+                        <div class="workspace-template" data-template="analysis">
+                            <div class="template-icon">📊</div>
+                            <h4>Data Analysis</h4>
+                            <p>For data analysis tasks with ChatGPT for computation and Claude for interpretation.</p>
+                        </div>
+                    </div>
+                    <div class="custom-workspace">
+                        <button id="createCustomWorkspace" class="btn btn-outline">
+                            <i class="fas fa-tools"></i>
+                            Create Custom Workspace
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workspace Import Modal -->
+    <div id="workspaceImportModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Import Workspace</h3>
+                <button class="close-btn" id="closeImportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="import-section">
+                    <div class="file-upload-area">
+                        <input type="file" id="workspaceFileInput" accept=".json" style="display: none;">
+                        <div class="upload-zone" id="workspaceUploadZone">
+                            <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                            <h4>Drop workspace file here</h4>
+                            <p>or <button type="button" id="selectWorkspaceFile" class="link-btn">browse to select</button></p>
+                            <small>Supports .json workspace files</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workspace Management Modal -->
+    <div id="workspaceModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Workspace Manager</h3>
+                <button class="close-btn" id="closeWorkspaceModal">&times;</button>
+            </div>
+            <div class="modal-body" id="workspaceModalBody">
+                <!-- Workspace content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app_new.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "name": "verifi-onehub",
+  "version": "1.0.0",
+  "description": "A unified desktop app for accessing multiple AI platforms with glassmorphic design",
+  "main": "src/main.js",
+  "homepage": "https://verifi.onehub.ai",
+  "author": {
+    "name": "Verifi Team",
+    "email": "support@verifi.onehub.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/verifi/onehub.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm run watch-css\" \"electron . --dev\"",
+    "watch-css": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --watch",
+    "build-css": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --minify",
+    "prebuild": "npm run build-css",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac", 
+    "build:linux": "electron-builder --linux",
+    "dist": "npm run build-css && electron-builder --publish=never",
+    "dist:all": "npm run build-css && electron-builder --win --mac --linux --publish=never",
+    "pack": "npm run build-css && electron-builder --dir",
+    "release": "npm run build-css && electron-builder --publish=always",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "electron",
+    "ai",
+    "productivity",
+    "workspace",
+    "glassmorphism"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-updater": "^6.6.2",
+    "tailwindcss": "^3.3.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "uuid": "^9.0.0"
+  },
+  "build": {
+    "appId": "com.verifi.onehub",
+    "productName": "Verifi OneHub",
+    "copyright": "Copyright © 2025 Verifi Team",
+    "compression": "maximum",
+    "win": {
+      "target": "dir"
+    },
+    "mac": {
+      "target": "dir"
+    },
+    "linux": {
+      "target": "dir"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/**/*",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/*.d.ts",
+      "!node_modules/.bin",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
+    ]
+  }
+}
